@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Komari</title>
+    <meta name="description" content="Tasogare Grimoire 黄昏魔导书 —— 异世界魔导观测手册。Komari 服务器状态主题：双页魔导书、羊皮纸卡片、三网延迟、矢量魔法阵与定制鎏金指针。" />
+    <meta name="theme-color" content="#f4ede0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#080b18" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f5d9e'/%3E%3Cg fill='%23fdf8ef'%3E%3Cellipse cx='16' cy='10' rx='3.2' ry='4.6'/%3E%3Cellipse cx='16' cy='22' rx='3.2' ry='4.6'/%3E%3Cellipse cx='10' cy='16' rx='4.6' ry='3.2'/%3E%3Cellipse cx='22' cy='16' rx='4.6' ry='3.2'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2' fill='%23b48a3c'/%3E%3C/svg%3E" />
+    <style>
+      html { background: #f4ede0; }
+      html[data-mode="night"] { background: #080b18; }
+    </style>
+    <script>
+      // Apply theme before first paint to avoid flash.
+      // No city is hard-coded: manual choice > cached choice > visitor's local hour.
+      // The app re-resolves against theme_settings.timezone after mount.
+      (function () {
+        var mode = "day";
+        try {
+          var forced = new URLSearchParams(location.search).get("mode");
+          if (forced !== "day" && forced !== "night") {
+            try {
+              var k = JSON.parse(localStorage.getItem("tsg-mode") || "null");
+              if (k && k.e > Date.now()) forced = k.m;
+            } catch (e) {}
+          }
+          if (forced === "day" || forced === "night") {
+            mode = forced;
+          } else {
+            var h = new Date().getHours();
+            mode = (h >= 18 || h < 6) ? "night" : "day";
+          }
+        } catch (e) {
+          mode = "day";
+        }
+        document.documentElement.dataset.mode = mode;
+
+        try {
+          var usp = new URLSearchParams(location.search);
+          var bv = usp.get("view");
+          var bn = usp.get("node");
+          if (bv !== "cards") {
+            document.documentElement.dataset.tsgBook = bv === "book" ? (bn ? "node" : "directory") : "cover";
+          }
+        } catch (e) {
+          document.documentElement.dataset.tsgBook = "cover";
+        }
+
+        // The isekai skin hides the mouse-trail canvas; keep the rAF loop parked.
+        window.__TSG_NO_TRAIL = 1;
+
+        // Preload only the wallpaper that will actually be visible.
+        var mob = (window.innerWidth || 999) <= 768;
+        var wall = document.createElement("link");
+        wall.rel = "preload";
+        wall.as = "image";
+        wall.fetchPriority = "high";
+        wall.href = mode === "night"
+          ? (mob ? "/wallpaper-night-m.webp" : "/wallpaper-night.webp")
+          : (mob ? "/wallpaper-day-m.webp" : "/wallpaper-day.webp");
+        document.head.appendChild(wall);
+      })();
+    </script>
+    <link rel="preload" href="/fonts/tasogare-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/magic-circle.webp" as="image" crossorigin="anonymous" fetchpriority="low" />
+
+    <script type="module" crossorigin src="/assets/index-2.7.0-grimoire.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B8RyYKsf.css" />
+    <!-- TASOGARE_EXT_CSS -->
+    <!-- TASOGARE_EXT_JS -->
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+panel.example.com {
+	encode zstd gzip
+
+	@static_media {
+		not path /assets/* /api/* /grimoire-ops/*
+		path *.webp *.woff2 *.png *.jpg *.jpeg *.svg *.ico *.css *.js
+	}
+	header @static_media Cache-Control "public, max-age=604800"
+
+	@hashed_assets path /assets/*
+	header @hashed_assets Cache-Control "public, max-age=31536000, immutable"
+
+	@html_root path / /index.html
+	header @html_root Cache-Control "no-cache"
+
+	# Optional companion backend for weather, routes, ipq, health & upstream
+	handle /grimoire-ops/* {
+		reverse_proxy 127.0.0.1:25780
+	}
+
+	# Main Komari binary
+	reverse_proxy 127.0.0.1:25774
+}

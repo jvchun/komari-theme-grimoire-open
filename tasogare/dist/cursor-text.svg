@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="ct-gold" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff4cc"/>
+      <stop offset="50%" stop-color="#e4b761"/>
+      <stop offset="100%" stop-color="#b57d29"/>
+    </linearGradient>
+  </defs>
+  <!-- Dark outline stroke behind golden serif I-beam for dual Day/Night contrast -->
+  <path d="M8.2 4.2 H15.8 M8.2 19.8 H15.8 M12 4.2 V19.8 M9.5 12 H14.5"
+        fill="none" stroke="#1e130b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.2 4.2 H15.8 M8.2 19.8 H15.8 M12 4.2 V19.8 M9.5 12 H14.5"
+        fill="none" stroke="url(#ct-gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small diamond midpoint tick -->
+  <path d="M12 10.3 L13.7 12 L12 13.7 L10.3 12 Z" fill="#fff7da" stroke="#1e130b" stroke-width="0.8"/>
+</svg>

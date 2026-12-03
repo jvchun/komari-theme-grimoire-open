@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="cd-gold" x1="3" y1="2" x2="23" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff6d6"/>
+      <stop offset="38%" stop-color="#ebd088"/>
+      <stop offset="78%" stop-color="#c9933c"/>
+      <stop offset="100%" stop-color="#8f5d1e"/>
+    </linearGradient>
+    <linearGradient id="cd-edge" x1="4" y1="3" x2="18" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#ffe7a6" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <!-- Subtle shadow for clarity -->
+  <path d="M4.2 3.4 L22.8 18.2 L14.6 19.3 L18.5 27.6 L15.1 29.1 L11.2 20.8 L5.3 25.4 Z" fill="#0d0805" opacity="0.34"/>
+  <!-- Ornate compass-blade pointer with tip at (3, 2) -->
+  <path d="M3 2 L22 17.1 L13.8 18.3 L17.9 27 L14.3 28.6 L10.2 19.9 L4.2 24.6 Z"
+        fill="url(#cd-gold)" stroke="#1e130b" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Inner facet bevel -->
+  <path d="M4.5 4.4 L19.2 16.2 L12.3 17.2 L10.2 18.1 L5.3 22.1 Z"
+        fill="none" stroke="url(#cd-edge)" stroke-width="0.9" stroke-linejoin="round"/>
+  <!-- Miniature grimoire diamond jewel inlay -->
+  <path d="M8.8 11.1 L10.7 13 L8.8 14.9 L6.9 13 Z" fill="#fffaf0" stroke="#4f3116" stroke-width="0.65"/>
+</svg>

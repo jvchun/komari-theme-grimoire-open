@@ -1,0 +1,203 @@
+{
+  "name": "Tasogare Grimoire 黄昏魔导书 (Open)",
+  "short": "tasogare",
+  "description": "An isekai observation deck for Komari, styled as Ranoa Magic Academy's observation guild: dual-page grimoire book view, hand-painted leather covers, parchment scroll mobile layout, self-hosted LXGW WenKai & Cinzel fonts, vector magic circles, custom gilded cursors, three-network latency & traceroute, host health & 24h trends, BGP upstream, IP unlock and ambient weather motes. 异世界魔导观测手册（拉诺亚魔法大学观测公会）：桌面双页魔导书、手绘皮质封面、手机卷轴排版、霞鹜文楷与 Cinzel 字体、矢量魔法阵与鎏金指针。",
+  "version": "2.7.0-open",
+  "author": "jvchun",
+  "url": "https://github.com/jvchun/komari-theme-grimoire-open",
+  "preview": "preview.png",
+  "configuration": {
+    "type": "managed",
+    "name": {
+      "en": "Tasogare Theme Settings",
+      "zh-CN": "Tasogare 主题设置",
+      "ja": "Tasogare テーマ設定"
+    },
+    "data": [
+      {
+        "name": {
+          "en": "Wallpapers",
+          "zh-CN": "壁纸",
+          "ja": "壁紙"
+        },
+        "type": "title"
+      },
+      {
+        "key": "wallpaperDay",
+        "type": "string",
+        "default": "",
+        "name": {
+          "en": "Day Wallpaper URL",
+          "zh-CN": "白天壁纸 URL",
+          "ja": "昼の壁紙 URL"
+        },
+        "help": {
+          "en": "Wallpaper for light mode. Leave empty to use the bundled sky.",
+          "zh-CN": "亮色模式使用的壁纸。留空则使用内置的白天天空。",
+          "ja": "ライトモードの壁紙。空の場合は内蔵の昼空を使用します。"
+        }
+      },
+      {
+        "key": "wallpaperNight",
+        "type": "string",
+        "default": "",
+        "name": {
+          "en": "Night Wallpaper URL",
+          "zh-CN": "黑夜壁纸 URL",
+          "ja": "夜の壁紙 URL"
+        },
+        "help": {
+          "en": "Wallpaper for dark mode. Leave empty to use the bundled starry sky.",
+          "zh-CN": "暗色模式使用的壁纸。留空则使用内置的星空。",
+          "ja": "ダークモードの壁紙。空の場合は内蔵の星空を使用します。"
+        }
+      },
+      {
+        "name": {
+          "en": "Appearance",
+          "zh-CN": "外观",
+          "ja": "外観"
+        },
+        "type": "title"
+      },
+      {
+        "key": "subtitle",
+        "type": "string",
+        "default": "",
+        "name": {
+          "en": "Subtitle",
+          "zh-CN": "副标题",
+          "ja": "サブタイトル"
+        },
+        "help": {
+          "en": "Small line under the site name. Leave empty for 異世界の魔導観測所.",
+          "zh-CN": "站点名称下的一行小字。留空则显示「異世界の魔導観測所」。",
+          "ja": "サイト名の下の小さな一行。空欄なら「異世界の魔導観測所」。"
+        }
+      },
+      {
+        "key": "mascotOn",
+        "type": "switch",
+        "default": false,
+        "name": {
+          "en": "Show mascot",
+          "zh-CN": "显示看板娘",
+          "ja": "看板娘を表示"
+        },
+        "help": {
+          "en": "Show the girl in the header on wide screens. Click her to bring the speech bubble back.",
+          "zh-CN": "在宽屏页头显示看板娘。点击她会重新弹出气泡。",
+          "ja": "広い画面でヘッダーに看板娘を表示します。クリックで吹き出しが再表示されます。"
+        }
+      },
+      {
+        "key": "petalsOn",
+        "type": "switch",
+        "default": true,
+        "name": {
+          "en": "Ambient motes",
+          "zh-CN": "环境光尘",
+          "ja": "環境の光塵"
+        },
+        "help": {
+          "en": "Champagne motes by day, blue mana motes by night. Always behind the cards.",
+          "zh-CN": "白天为香槟色微光，夜间为蓝色魔力光尘，始终位于卡片下层。",
+          "ja": "昼はシャンパン色の微光、夜は青い魔力の光塵。常にカードの背面に表示されます。"
+        }
+      },
+      {
+        "name": {
+          "en": "Operations",
+          "zh-CN": "运维",
+          "ja": "運用"
+        },
+        "type": "title"
+      },
+      {
+        "key": "opsEnabled",
+        "type": "switch",
+        "default": true,
+        "name": {
+          "en": "Academy checkup / Arcane diagnostics",
+          "zh-CN": "学院体检 / 魔导诊断",
+          "ja": "学院検診 / 魔導診断"
+        },
+        "help": {
+          "en": "Show the Checkup tab in the node detail modal, with read-only deep diagnostics. Visible to a logged-in Komari admin.",
+          "zh-CN": "在节点详情中显示「体检」标签页，包含只读深度诊断；仅登录的 Komari 管理员可见。",
+          "ja": "ノード詳細に「検診」タブを表示します。読み取り専用の詳細診断を含み、Komari 管理者のみ表示されます。"
+        }
+      },
+      {
+        "key": "nqCommand",
+        "type": "textbox",
+        "default": "",
+        "name": {
+          "en": "One-click nq command",
+          "zh-CN": "一键 nq 命令",
+          "ja": "ワンクリック nq コマンド"
+        },
+        "help": {
+          "en": "Shell command for the nq button, e.g. a one-line installer. Leave empty to hide it. This value is public in /api/public — never put secrets here.",
+          "zh-CN": "「一键 nq」按钮执行的 shell 命令，例如 nq 一键安装脚本。留空则隐藏该按钮。该值会出现在公开的 /api/public 中，请勿填写密钥。",
+          "ja": "「ワンクリック nq」で実行するシェルコマンド。空欄なら非表示。この値は /api/public で公開されるため、秘密情報は入れないでください。"
+        }
+      },
+      {
+        "name": {
+          "en": "Display",
+          "zh-CN": "显示",
+          "ja": "表示"
+        },
+        "type": "title"
+      },
+      {
+        "key": "showLatencyOnCard",
+        "type": "switch",
+        "default": true,
+        "name": {
+          "en": "Show latency on cards",
+          "zh-CN": "卡片显示平均延迟",
+          "ja": "カードに平均遅延を表示"
+        },
+        "help": {
+          "en": "Show average ping latency badge on server cards (requires ping tasks).",
+          "zh-CN": "在服务器卡片上显示平均延迟徽章（需要先配置延迟监控任务）。",
+          "ja": "サーバーカードに平均遅延バッジを表示します（Pingタスクの設定が必要）。"
+        }
+      },
+      {
+        "key": "lossSensitivity",
+        "type": "select",
+        "options": "Strict,Standard,Relaxed",
+        "default": "Standard",
+        "name": {
+          "en": "Packet Loss Sensitivity",
+          "zh-CN": "丢包判定灵敏度",
+          "ja": "パケットロス判定感度"
+        },
+        "help": {
+          "en": "Loss thresholds for amber/red on cards and the quality strip. Strict 3%/9%, Standard 5%/12%, Relaxed 10%/25%. With infrequent probes, Strict may change color on a single lost packet.",
+          "zh-CN": "卡片与状态条丢包变黄/变红的阈值。严格 3%/9%，标准 5%/12%，宽松 10%/25%。探测频率较低时，严格档可能因偶发丢单个包而跳色。",
+          "ja": "カードと品質バーが黄/赤になるパケットロス閾値。厳格 3%/9%、標準 5%/12%、緩め 10%/25%。プローブ頻度が低い場合、厳格では単発のロスで色が変わることがあります。"
+        }
+      },
+      {
+        "key": "offlinePosition",
+        "type": "select",
+        "options": "First,Keep,Last",
+        "default": "Last",
+        "name": {
+          "en": "Offline Server Position",
+          "zh-CN": "离线节点位置",
+          "ja": "オフラインサーバーの位置"
+        },
+        "help": {
+          "en": "Where to place offline servers in the list.",
+          "zh-CN": "离线节点在列表中的排序位置。",
+          "ja": "リスト内のオフラインサーバーの位置。"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+[Unit]
+Description=Tasogare Grimoire Companion Ops Backend (/grimoire-ops/*)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/grimoire-ops
+Environment=GRIMOIRE_OPS_HOST=127.0.0.1
+Environment=GRIMOIRE_OPS_PORT=25780
+Environment=KOMARI_URL=http://127.0.0.1:25774
+Environment=ALLOWED_HOSTS=panel.example.com
+Environment=DATA_DIR=/var/lib/grimoire-ops
+Environment=NODES_CONF=/etc/grimoire-ops/nodes.json
+Environment=WEATHER_CITY=Tokyo
+Environment=WEATHER_LAT=35.68
+Environment=WEATHER_LON=139.77
+Environment=WEATHER_TZ=Asia/Tokyo
+ExecStart=/usr/bin/python3 /opt/grimoire-ops/grimoire_ops.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

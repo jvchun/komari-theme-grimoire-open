@@ -1,0 +1,10 @@
+# Private ops notes, real node samples & local backups
+HANDOFF.md
+CHANGELOG-20261127.md
+_backup_*/
+sample-data/
+tasogare-theme-*.zip
+tasogare-grimoire-*.zip
+__pycache__/
+*.pyc
+.DS_Store
